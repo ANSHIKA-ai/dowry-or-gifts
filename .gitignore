@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+# Private survey data
+data/*Responses*.csv
+database/*.db
+data/*.csv

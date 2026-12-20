@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dowry or Gifts?</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+   <header>
+    <nav class="navbar">
+    <div class="logo">Dowry or Gifts?</div>
+
+    <ul class="nav-links">
+        <li><a href="{{ url_for('home') }}">Home</a></li>
+        <li><a href="{{ url_for('difference') }}">Know the Difference</a></li>
+        <li><a href="{{ url_for('share_story') }}">Share Your Story</a></li>
+        <li><a href="{{ url_for('insights') }}">Insights</a></li>
+    </ul>
+</nav>
+</header>
+<main>
+    <section class="hero">
+        <h1>Dowry or Gifts?</h1>
+
+        <h2>Understanding Marriage Expectations in India</h2>
+
+        <p>
+            Let's understand the difference between voluntary gifts,
+            social expectations and dowry through real perspectives
+            and data.
+        </p>
+
+       <a href="{{ url_for('difference') }}" class="hero-button">Explore the Project</a>
+    </section>
+    <section class="about">
+    <h2>Why This Project Matters</h2>
+
+    <p>
+        Marriage is an important part of society, but expectations
+        around gifts, money and family responsibilities can sometimes
+        create pressure on families.
+    </p>
+
+    <p>
+        This project explores people's opinions and experiences
+        through an anonymous survey and data analysis.
+    </p>
+</section>
+<section class="highlights">
+    <h2>Explore Our Project</h2>
+
+    <div class="highlight-container">
+
+        <a href="{{ url_for('difference') }}" class="highlight-card">
+    <h3>Know the Difference</h3>
+    <p>Understand dowry, voluntary gifts and marriage expectations.</p>
+</a>
+
+<a href="{{ url_for('share_story') }}" class="highlight-card">
+    <h3>Community Perspectives</h3>
+    <p>Explore opinions collected through our anonymous survey.</p>
+</a>
+
+<a href="{{ url_for('insights') }}" class="highlight-card">
+    <h3>Data & Insights</h3>
+    <p>Discover patterns and trends through data visualization.</p>
+</a>
+
+    </div>
+</section>
+</main>
+<footer class="footer">
+    <p>Dowry or Gifts? | Understanding Marriage Expectations in India</p>
+    <p>An educational research and data analytics project.</p>
+    <p>© 2026 Dowry or Gifts. All rights reserved.</p>
+</footer>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
