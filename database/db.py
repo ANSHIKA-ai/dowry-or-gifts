@@ -51,10 +51,10 @@ def import_csv():
     csv_path = os.path.join(
         os.path.dirname(os.path.dirname(__file__)),
         "data",
-        "Dowry_or_Gifts_Survey_Responses - Form Responses 1.csv"
-    )
+"Dowry_or_Gifts_Survey_Responses - Form Responses 1 (1).csv"    )
 
     connection = create_connection()
+    connection.execute("DELETE FROM survey_responses")
 
     with open(csv_path, "r", encoding="utf-8-sig", newline="") as file:
         reader = csv.reader(file)

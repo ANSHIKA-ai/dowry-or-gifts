@@ -1,10 +1,9 @@
 import pandas as pd
 
 # Load survey data
-file_path = "data/Dowry_or_Gifts_Survey_Responses - Form Responses 1.csv"
+file_path = "data/Dowry_or_Gifts_Survey_Responses - Form Responses 1 (1).csv"
 
 df = pd.read_csv(file_path)
-
 # Display basic information
 print("Original data:")
 print(df.head())
