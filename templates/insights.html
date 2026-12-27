@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,89 +9,61 @@
 </head>
 
 <body>
-
     <header>
         <nav class="navbar">
-    <div class="logo">Dowry or Gifts?</div>
-
-    <ul class="nav-links">
-        <li><a href="{{ url_for('home') }}">Home</a></li>
-        <li><a href="{{ url_for('difference') }}">Know the Difference</a></li>
-        <li><a href="{{ url_for('share_story') }}">Share Your Story</a></li>
-        <li><a href="{{ url_for('insights') }}">Insights</a></li>
-    </ul>
-</nav>
+            <div class="logo">Dowry or Gifts?</div>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('home') }}">Home</a></li>
+                <li><a href="{{ url_for('difference') }}">Know the Difference</a></li>
+                <li><a href="{{ url_for('share_story') }}">Share Your Story</a></li>
+                <li><a href="{{ url_for('insights') }}">Insights</a></li>
+            </ul>
+        </nav>
     </header>
 
     <main>
         <section class="hero">
             <h1>Community Insights</h1>
             <h2>Understanding Perspectives Through Data</h2>
-
             <p>
                 Explore what our survey responses reveal about
                 dowry, voluntary gifts and marriage expectations.
             </p>
         </section>
 
-        
-<section class="about">
-    <h2>Our Survey Dashboard</h2>
-
-    <p>
-        This dashboard presents insights from our anonymous survey,
-        exploring public opinions on dowry, voluntary gifts and
-        marriage expectations in India.
-    </p>
-
-    <div class="highlight-card">
-        <h2>Total Survey Responses</h2>
-        <h1 id="total-responses">Loading...</h1>
-        <p>Responses collected so far</p>
-    </div>
-
-    <div id="marital-status"></div>
-
-    <canvas id="maritalChart"></canvas>
-    <canvas id="dowryChart"></canvas>
-    <canvas id="giftsChart"></canvas>
-    <canvas id="pressureChart"></canvas>
-
-    <p>
-        The charts above summarise the responses collected so far.
-        As more people participate, the dashboard will provide
-        a broader view of community perspectives.
-    </p>
-</section>
+        <section class="about">
+            <h2>Our Survey Dashboard</h2>
+            <p>
+                This dashboard presents insights from our anonymous survey,
+                exploring public opinions on dowry, voluntary gifts and
+                marriage expectations in India.
+            </p>
 
             <div class="highlight-card">
-    <h2>Total Survey Responses</h2>
-    <div class="highlight-card">
-    <h2>Total Survey Responses</h2>
-    <h1 id="total-responses">Loading...</h1>
-    <div id="marital-status"></div>
-    <p>Responses collected so far</p>
-</div>
-    <div id="marital-status"></div>
-    <canvas id="maritalChart"></canvas>
-    <canvas id="dowryChart"></canvas>
-    <canvas id="giftsChart"></canvas>
-    <canvas id="pressureChart"></canvas>
-    <p>Responses collected so far</p>
-</div>
+                <h2>Total Survey Responses</h2>
+                <h1 id="total-responses">Loading...</h1>
+                <p>Responses collected so far</p>
+            </div>
 
-<p>
-    Interactive charts and visualizations will be
-    displayed here once sufficient responses have
-    been collected and analysed.
-</p>
+            <div id="marital-status"></div>
+
+            <canvas id="maritalChart"></canvas>
+            <canvas id="dowryChart"></canvas>
+            <canvas id="giftsChart"></canvas>
+            <canvas id="pressureChart"></canvas>
+
+            <p>
+                The charts summarise the responses collected so far.
+                They will update as new responses are submitted.
+            </p>
         </section>
     </main>
 
     <footer class="footer">
         <p>Dowry or Gifts? | An educational research project.</p>
     </footer>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
 </html>

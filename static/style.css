@@ -200,3 +200,42 @@ canvas {
     margin: 25px auto;
     display: block;
 }
+/* Survey Form Styling */
+
+#survey-form {
+    max-width: 700px;
+    margin: 30px auto;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.survey-question {
+    margin-bottom: 25px;
+}
+
+.survey-question label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.survey-question select,
+.survey-question textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+#survey-form button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+}

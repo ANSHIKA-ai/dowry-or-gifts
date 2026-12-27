@@ -61,6 +61,17 @@ def api_insights():
 def submit_survey():
     data = request.get_json()
 
+    if not data:
+        return jsonify({"error": "Invalid survey submission."}), 400
+
+    if data.get("age_group") not in [
+        "18–24", "25–30", "31–40", "41–50",
+        "Above 50", "Prefer not to say"
+    ]:
+        return jsonify({
+            "error": "Only participants aged 18 or above can participate."
+        }), 400
+
     connection = create_connection()
 
     connection.execute("""
@@ -74,9 +85,10 @@ def submit_survey():
             personal_experience,
             reasons_for_dowry,
             solutions,
-            additional_comments
+            additional_comments,
+            response_date
         )
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
     """, (
         data.get("marital_status"),
         data.get("age_group"),
@@ -92,6 +104,9 @@ def submit_survey():
 
     connection.commit()
     connection.close()
+
+    return jsonify({"message": "Survey response saved successfully!"})
+
 
     return jsonify({"message": "Survey response saved successfully!"})
 

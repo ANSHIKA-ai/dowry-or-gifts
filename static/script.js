@@ -1,8 +1,11 @@
 console.log("Dowry or Gifts? Project loaded successfully.");
 console.log("Ready to collect and analyse survey responses.");
 
-fetch("/api/insights")
-    .then(response => response.json())
+const totalResponsesElement = document.getElementById("total-responses");
+
+if (totalResponsesElement) {
+    fetch("/api/insights")
+        .then(response => response.json())
     .then(data => {
         document.getElementById("total-responses").textContent =
             data.total_responses;
@@ -117,4 +120,43 @@ new Chart(pressureCtx, {
         document.getElementById("total-responses").textContent =
             "Unavailable";
     });
-    
+}
+    // Handle survey form submission
+
+const surveyForm = document.getElementById("survey-form");
+
+if (surveyForm) {
+    surveyForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const formData = new FormData(surveyForm);
+        const data = Object.fromEntries(formData.entries());
+
+        fetch("/submit-survey", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data)
+        })
+        .then(response => response.json())
+        .then(result => {
+            if (result.error) {
+                alert(result.error);
+            } else {
+                alert("Thank you! Your response has been submitted.");
+                surveyForm.reset();
+            }
+        })
+        .catch(error => {
+            console.error("Submission error:", error);
+            alert("Something went wrong. Please try again.");
+        });
+    });
+}
+// Automatically refresh the insights page every 30 seconds
+if (document.getElementById("total-responses")) {
+    setInterval(() => {
+        location.reload();
+    }, 30000);
+}

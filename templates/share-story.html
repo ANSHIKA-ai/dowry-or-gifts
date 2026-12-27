@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,66 +9,175 @@
 </head>
 
 <body>
-
     <header>
         <nav class="navbar">
-    <div class="logo">Dowry or Gifts?</div>
-
-    <ul class="nav-links">
-        <li><a href="{{ url_for('home') }}">Home</a></li>
-        <li><a href="{{ url_for('difference') }}">Know the Difference</a></li>
-        <li><a href="{{ url_for('share_story') }}">Share Your Story</a></li>
-        <li><a href="{{ url_for('insights') }}">Insights</a></li>
-    </ul>
-</nav>
+            <div class="logo">Dowry or Gifts?</div>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('home') }}">Home</a></li>
+                <li><a href="{{ url_for('difference') }}">Know the Difference</a></li>
+                <li><a href="{{ url_for('share_story') }}">Share Your Story</a></li>
+                <li><a href="{{ url_for('insights') }}">Insights</a></li>
+            </ul>
+        </nav>
     </header>
 
     <main>
         <section class="hero">
             <h1>Your Voice Matters</h1>
-
             <h2>Share Your Perspective</h2>
-
-            <p>
-                Every perspective can help us understand
-                marriage expectations and social pressures
-                in our society.
-            </p>
+            <p>Help us understand marriage expectations and social pressures in India.</p>
         </section>
 
         <section class="about">
-            <h2>Be Part of the Conversation</h2>
-            <p>
-    Your responses will help us explore public
-    perspectives through data analysis.
-</p>
-<a href="https://docs.google.com/forms/d/e/1FAIpQLScUDEErqDMd0NmYFHAYxwQQLGFnZeZfAPNhMQCz3UGR4iD4pw/viewform?usp=preview"
-   class="hero-button"
-   target="_blank">
-   Participate in Our Survey
-</a>
+            <h2>Our Anonymous Survey</h2>
+            <form id="survey-form">
 
-            <p>
-                We invite you to share your opinions and
-                experiences through our anonymous survey.
-            </p>
+    <h3>Before You Begin</h3>
+    <p>This anonymous survey is for participants aged 18 or above. Participation is voluntary.</p>
 
-            <p>
-                Participation is voluntary. Please do not
-                include names, phone numbers or other
-                identifying information.
-            </p>
+    <label>
+        <input type="checkbox" id="consent" required>
+        I am 18 or above and agree to participate voluntarily.
+    </label>
+    <div class="survey-question">
+    <label for="marital_status">
+        1. What is your current marital status?
+    </label>
 
-            <p>
-                Your responses will help us explore public
-                perspectives through data analysis.
-            </p>
+    <select id="marital_status" name="marital_status" required>
+        <option value="">Select an option</option>
+        <option value="Married">Married</option>
+        <option value="Unmarried">Unmarried</option>
+        <option value="Prefer not to say">Prefer not to say</option>
+    </select>
+</div>
+<div class="survey-question">
+    <label for="age_group">2. What is your age group?</label>
+
+    <select id="age_group" name="age_group" required>
+        <option value="">Select an option</option>
+        <option value="18–24">18–24</option>
+        <option value="25–30">25–30</option>
+        <option value="31–40">31–40</option>
+        <option value="41–50">41–50</option>
+        <option value="Above 50">Above 50</option>
+        <option value="Prefer not to say">Prefer not to say</option>
+    </select>
+</div>
+<div class="survey-question">
+    <label for="dowry_prevalence">
+        3. How common do you think dowry is in Indian marriages?
+    </label>
+
+    <select id="dowry_prevalence" name="dowry_prevalence" required>
+        <option value="">Select an option</option>
+        <option value="Very common">Very common</option>
+        <option value="Somewhat common">Somewhat common</option>
+        <option value="Not very common">Not very common</option>
+        <option value="Not sure">Not sure</option>
+    </select>
+</div>
+<div class="survey-question">
+    <label for="gifts_vs_dowry">
+        4. Do you think there is a clear difference between voluntary gifts and dowry?
+    </label>
+
+    <select id="gifts_vs_dowry" name="gifts_vs_dowry" required>
+        <option value="">Select an option</option>
+        <option value="Yes, there is a clear difference">Yes, there is a clear difference</option>
+        <option value="No, there is no clear difference">No, there is no clear difference</option>
+        <option value="Not sure">Not sure</option>
+    </select>
+</div>
+<div class="survey-question">
+    <label for="expensive_gift_expectations">
+        5. Should expensive gifts be expected from the bride's family?
+    </label>
+
+    <select id="expensive_gift_expectations" name="expensive_gift_expectations" required>
+        <option value="">Select an option</option>
+        <option value="Yes">Yes</option>
+        <option value="No">No</option>
+        <option value="It depends">It depends</option>
+        <option value="Not sure">Not sure</option>
+    </select>
+</div>
+<div class="survey-question">
+    <label for="financial_pressure">
+        6. Can marriage-related gift expectations create financial pressure?
+    </label>
+
+    <select id="financial_pressure" name="financial_pressure" required>
+        <option value="">Select an option</option>
+        <option value="Yes, significant financial pressure.">Yes, significant financial pressure</option>
+        <option value="Yes, some financial pressure.">Yes, some financial pressure</option>
+        <option value="No financial pressure.">No financial pressure</option>
+        <option value="Not sure">Not sure</option>
+    </select>
+</div>
+<div class="survey-question">
+    <label for="personal_experience">
+        7. Have you personally witnessed or experienced dowry-related expectations?
+    </label>
+
+    <select id="personal_experience" name="personal_experience" required>
+        <option value="">Select an option</option>
+        <option value="Yes">Yes</option>
+        <option value="No">No</option>
+        <option value="Prefer not to say">Prefer not to say</option>
+    </select>
+</div>
+<div class="survey-question">
+    <label for="reasons_for_dowry">
+        8. What do you think is the biggest reason dowry expectations continue?
+    </label>
+
+    <select id="reasons_for_dowry" name="reasons_for_dowry" required>
+        <option value="">Select an option</option>
+        <option value="Social pressure and traditions">Social pressure and traditions</option>
+        <option value="Greed and financial expectations">Greed and financial expectations</option>
+        <option value="Lack of education and awareness">Lack of education and awareness</option>
+        <option value="Gender inequality">Gender inequality</option>
+        <option value="All of the above">All of the above</option>
+    </select>
+</div>
+<div class="survey-question">
+    <label for="solutions">
+        9. What can help reduce dowry-related expectations?
+    </label>
+
+    <select id="solutions" name="solutions" required>
+        <option value="">Select an option</option>
+        <option value="Education and awareness">Education and awareness</option>
+        <option value="Strict law enforcement">Strict law enforcement</option>
+        <option value="Changing social attitudes">Changing social attitudes</option>
+        <option value="Financial independence">Financial independence</option>
+        <option value="All of the above">All of the above</option>
+    </select>
+</div>
+<div class="survey-question">
+    <label for="additional_comments">
+        10. Would you like to share any additional thoughts? (Optional)
+    </label>
+
+    <textarea
+        id="additional_comments"
+        name="additional_comments"
+        rows="4"
+        placeholder="Please don't include names or personal identifying information."
+    ></textarea>
+</div>
+<button type="submit" id="submit-survey">
+    Submit Survey
+</button>
+</form>
         </section>
     </main>
 
     <footer class="footer">
         <p>Dowry or Gifts? | An educational research project.</p>
     </footer>
-<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
 </html>
