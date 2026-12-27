@@ -108,8 +108,6 @@ def submit_survey():
     return jsonify({"message": "Survey response saved successfully!"})
 
 
-    return jsonify({"message": "Survey response saved successfully!"})
-
 
 print(app.url_map)
 
