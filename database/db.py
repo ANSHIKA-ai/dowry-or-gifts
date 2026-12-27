@@ -54,7 +54,6 @@ def import_csv():
 "Dowry_or_Gifts_Survey_Responses - Form Responses 1 (1).csv"    )
 
     connection = create_connection()
-    connection.execute("DELETE FROM survey_responses")
 
     with open(csv_path, "r", encoding="utf-8-sig", newline="") as file:
         reader = csv.reader(file)
